@@ -1,0 +1,84 @@
+<br>
+<div class="donation-page">
+  <div class="content-wrapper">
+    <div class="form-container">
+      <h2>Donate Now</h2>
+      <form (ngSubmit)="onSubmit()" #donationForm="ngForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" ngModel name="name" required #name="ngModel">
+          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-message">
+            <div *ngIf="name.errors?.['required']">Name is required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" ngModel name="email" required #email="ngModel" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+          <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+            <div *ngIf="email.errors?.['required']">Email is required.</div>
+            <div *ngIf="email.errors?.['pattern']">Please enter a valid email address.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="amount">Donation Amount</label>
+          <input type="number" id="amount" ngModel name="amount" required #amount="ngModel">
+          <div *ngIf="amount.invalid && (amount.dirty || amount.touched)" class="error-message">
+            <div *ngIf="amount.errors?.['required']">Donation amount is required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" ngModel name="message"></textarea>
+        </div>
+        <div class="card-details-section">
+          <h3>Card Details</h3>
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" ngModel name="cardNumber" required #cardNumber="ngModel" pattern="^\d{16}$">
+            <div *ngIf="cardNumber.invalid && (cardNumber.dirty || cardNumber.touched)" class="error-message">
+              <div *ngIf="cardNumber.errors?.['required']">Card number is required.</div>
+              <div *ngIf="cardNumber.errors?.['pattern']">Card number must be 16 digits.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="expiryDate">Expiry Date</label>
+            <input type="text" id="expiryDate" ngModel name="expiryDate" required #expiryDate="ngModel">
+            <div *ngIf="expiryDate.invalid && (expiryDate.dirty || expiryDate.touched)" class="error-message">
+              <div *ngIf="expiryDate.errors?.['required']">Expiry date is required.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" ngModel name="cvv" required #cvv="ngModel" pattern="^\d{3}$">
+            <div *ngIf="cvv.invalid && (cvv.dirty || cvv.touched)" class="error-message">
+              <div *ngIf="cvv.errors?.['required']">CVV is required.</div>
+              <div *ngIf="cvv.errors?.['pattern']">CVV must be 3 digits.</div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" [disabled]="donationForm.invalid">Submit Donation</button>
+      </form>
+    </div>
+
+    <div class="image-container">
+      <img src="assets/images/smartdog-removebg-preview.png" alt="Donation Image">
+    </div>
+  </div>
+</div>
+
+
+
+<br><div class="content-wrapper" style="padding-left: 70px; padding-top: 10px">
+  <div class="donation-impact" style="background: linear-gradient(to bottom, #e0f2f1, #b9fbc0); padding: 20px; color: #333;   font-size: 1.3rem;
+">
+    <h3 style="color: rgba(77, 175, 0, 1);">How Your Donation Helps</h3>
+    <p>Your contribution makes a significant difference in the lives of animals in need. Here's how your donation helps:</p>
+    <ul style="list-style-type: disc; margin-left: 20px;">
+      <li style="margin-bottom: 10px;"><strong>Medical Care:</strong> Donations provide essential medical treatments, vaccinations, and emergency care for rescued animals.</li>
+      <li style="margin-bottom: 10px;"><strong>Food and Supplies:</strong> Your support ensures that our animals have access to nutritious food and necessary supplies.</li>
+      <li style="margin-bottom: 10px;"><strong>Shelter and Comfort:</strong> Contributions help maintain a safe and comfortable shelter environment for our animals.</li>
+      <li style="margin-bottom: 10px;"><strong>Adoption Services:</strong> Funds assist in our efforts to find loving homes for animals through adoption events and outreach programs.</li>
+    </ul>
+    <p>Thank you for your generosity and commitment to helping animals in need. <i><b>Your donation is someone inspiration!</b></i></p>
+  </div>
+</div>

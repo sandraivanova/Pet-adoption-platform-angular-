@@ -1,0 +1,54 @@
+<div class="container mt-5">
+  <h2>Advanced Search</h2>
+  <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="type" class="form-label">Type</label>
+        <input id="type" type="text" formControlName="type" class="form-control" placeholder="e.g., Dog, Cat">
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="breed" class="form-label">Breed</label>
+        <input id="breed" type="text" formControlName="breed" class="form-control" placeholder="e.g., Labrador">
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input id="age" type="number" formControlName="age" class="form-control" placeholder="e.g., 3">
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="gender" class="form-label">Gender</label>
+        <select id="gender" formControlName="gender" class="form-control">
+          <option value="">Any</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input id="location" type="text" formControlName="location" class="form-control" placeholder="e.g., New York">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <div class="mt-5">
+    <h3>Search Results</h3>
+    <div *ngIf="filteredPets.length === 0">No pets found.</div>
+    <div class="row" *ngIf="filteredPets.length > 0">
+      <div class="col-md-4" *ngFor="let pet of filteredPets">
+        <div class="card mb-4">
+          <img [src]="pet.imageUrl" class="card-img-top" alt="{{pet.name}}">
+          <div class="card-body">
+            <h5 class="card-title">{{pet.name}}</h5>
+            <p class="card-text">{{pet.breed}}, {{pet.age}} years old, {{pet.gender}}</p>
+            <p class="card-text">{{pet.location}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

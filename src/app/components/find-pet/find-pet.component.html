@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <!-- Advanced Search Form -->
+  <div class="mb-4">
+    <!--    <h2>Advanced Search</h2>-->
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="type" class="form-label">Type</label>
+          <select id="type" formControlName="type" class="form-control">
+            <option value="">Any</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Rabbit">Rabbit</option>
+          </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label for="breed" class="form-label">Breed</label>
+          <input id="breed" type="text" formControlName="breed" class="form-control" placeholder="e.g., Labrador">
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label for="age" class="form-label">Age</label>
+          <input id="age" type="number" formControlName="age" class="form-control" placeholder="e.g., 3">
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label for="gender" class="form-label">Gender</label>
+          <select id="gender" formControlName="gender" class="form-control">
+            <option value="">Any</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <!--        <div class="col-md-4 mb-3">-->
+        <!--          <label for="location" class="form-label">Location</label>-->
+        <!--          <input id="location" type="text" formControlName="location" class="form-control" placeholder="e.g., New York">-->
+        <!--        </div>-->
+      </div>
+
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <!-- Find Pet Section -->
+  <h1>Find Your New Best Friend</h1>
+  <div class="row">
+    <div class="col-md-4" *ngFor="let pet of filteredPets">
+      <div class="card mb-4">
+        <img [src]="pet.imageUrl" class="card-img-top" alt="{{pet.name}}">
+        <div class="card-body">
+          <h5 class="card-title">{{ pet.name }}</h5>
+          <p class="card-text">{{ pet.breed }}</p>
+          <a [routerLink]="['/pet-profile', pet.id]" class="btn btn-primary">View Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

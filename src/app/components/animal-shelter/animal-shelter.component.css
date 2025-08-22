@@ -1,0 +1,46 @@
+img{
+  width: 500px;
+  height: 400px;
+}
+
+.container {
+  background: linear-gradient(to bottom, #e0f2f1, #b9fbc0); /* Light green gradient */
+  padding: 20px;
+  border-radius: 8px; /* Rounded corners for a softer look */
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: #2c6b6d; /* Darker green for the headings */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* Shadow effect for depth */
+}
+
+p {
+  font-size: 1rem;
+  color: #333; /* Darker text color for better readability */
+  line-height: 1.6;
+}
+
+a.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a.btn-primary {
+  background-color: #4caf50; /* Green background */
+  color: white;
+}
+
+a.btn-secondary {
+  background-color: #81c784; /* Light green background */
+  color: white;
+}
+
+img.img-fluid {
+  border-radius: 8px; /* Rounded corners for images */
+}

@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <div *ngIf="petDetails">
+    <div class="row">
+      <div class="col-md-6">
+        <img [src]="petDetails.imageUrl" class="img-fluid" alt="{{petDetails.name}}">
+      </div>
+      <div class="col-md-6">
+        <h2>{{ petDetails.name }}</h2>
+        <p><strong>Breed:</strong> {{ petDetails.breed }}</p>
+        <p><strong>Age:</strong> {{ petDetails.age }} years</p>
+        <p><strong>Gender:</strong> {{ petDetails.gender }}</p>
+        <p><strong>Vaccination Status:</strong> {{ petDetails.vaccinationStatus }}</p>
+        <p><strong>Description:</strong> {{ petDetails.description }}</p>
+        <div class="text-center mt-4">
+          <a routerLink="/adopt" class="btn btn-success">Adopt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!petDetails">
+    <p>Loading pet details...</p>
+  </div>
+
+
+</div>

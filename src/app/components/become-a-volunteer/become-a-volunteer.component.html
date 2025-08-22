@@ -1,0 +1,66 @@
+<div class="volunteer-page">
+  <div class="content-wrapper">
+    <div class="form-image-container">
+      <div class="form-container">
+        <h2>Application Form</h2>
+        <form (ngSubmit)="onSubmit(volunteerForm)" #volunteerForm="ngForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" ngModel name="name" required #name="ngModel">
+            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-message">
+              <div *ngIf="name.errors?.['required']">Name is required.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" ngModel name="email" required #email="ngModel" placeholder="example@example.com" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+            <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+              <div *ngIf="email.errors?.['required']">Email is required.</div>
+              <div *ngIf="email.errors?.['pattern']">Please enter a valid email address.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" ngModel name="phone" required #phone="ngModel" pattern="^\d{3} \d{3} \d{3}$" placeholder="123 456 789">
+            <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-message">
+              <div *ngIf="phone.errors?.['required']">Phone number is required.</div>
+              <div *ngIf="phone.errors?.['pattern']">Please enter a valid phone number.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="availability">Availability</label>
+            <textarea id="availability" ngModel name="availability" placeholder="Describe your availability and volunteer preferences"></textarea>
+          </div>
+          <button type="submit" class="btn-submit" [disabled]="volunteerForm.invalid">Submit Application</button>
+        </form>
+      </div>
+
+      <div class="image-container">
+        <img src="assets/images/volonteri.jpg" alt="Volunteer Image">
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h1>Become a Volunteer</h1>
+      <p>Join our team of dedicated volunteers and help make a difference in the lives of animals in need. Here's how you can get involved:</p>
+
+      <h2>Why Volunteer?</h2>
+      <p>Volunteering at our shelter is a rewarding experience. You’ll have the opportunity to work closely with animals, assist in the daily operations of the shelter, and participate in community events. Your time and skills are invaluable to us and the animals we care for.</p>
+
+      <h2>How to Get Involved</h2>
+      <ul>
+        <li><strong>Fill Out the Application Form:</strong> Complete our online application form to express your interest in volunteering.</li>
+        <li><strong>Attend an Orientation:</strong> Join one of our orientation sessions to learn more about our shelter, our mission, and your role as a volunteer.</li>
+        <li><strong>Start Volunteering:</strong> After completing the orientation, you’ll be ready to start volunteering. We’ll work with you to find a schedule and tasks that fit your interests and availability.</li>
+      </ul>
+
+      <h2>Volunteer Opportunities</h2>
+      <p>We offer various volunteering opportunities, including:</p>
+      <ul>
+        <li><strong>Animal Care:</strong> Help with feeding, grooming, and exercising the animals.</li>
+        <li><strong>Event Support:</strong> Assist in organizing and executing fundraising and adoption events.</li>
+        <li><strong>Administrative Tasks:</strong> Support our office with administrative duties and outreach activities.</li>
+      </ul>
+    </div>
+  </div>
+</div>

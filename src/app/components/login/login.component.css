@@ -1,0 +1,59 @@
+.card {
+  border-radius: 15px; /* Rounded corners for the card */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for hover effects */
+}
+
+.card-img-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.card-img {
+  width: 80px; /* Consistent size for all images */
+  height: 80px; /* Consistent size for all images */
+  object-fit: cover; /* Ensures the image scales correctly without distortion */
+}
+
+.card-body {
+  padding: 15px;
+}
+
+/* Hover effects */
+.card:hover {
+  transform: scale(1.05); /* Slightly zooms in on hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+/* Optional: Add border color */
+.card {
+  border: 2px solid lightgreen; /* Green border for card */
+}
+
+/*!* Optional: Add a light gradient *!*/
+/*.home-background {*/
+/*  background: linear-gradient(to bottom, #ffffff, lightgreen);*/
+/*  padding: 40px 0;*/
+/*   !* Light grey background color *!*/
+
+/*}*/
+h2{
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add a subtle shadow for depth */
+  color: #343a40; /* Dark grey color for better contrast */
+
+}
+.images-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px; /* Разстояние между снимките */
+}
+
+.images-container img {
+  width: 150px; /* Задай ширина на снимките по желание */
+  height: auto;
+}
+
+
+

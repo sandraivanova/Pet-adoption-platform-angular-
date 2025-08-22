@@ -1,0 +1,86 @@
+img {
+  display: block; /* Осигурај дека сликата е блок елемент */
+  width: 100px; /* Постави ширина за да видиш ако е прикажана */
+}
+
+.navbar-custom {
+  background: linear-gradient(to right, #d0f0c0, #8cc2a7); /* Gradient background */
+  padding: 0.5rem; /* Намалете падот на менито */
+  padding-top:2px ;
+  padding-bottom: 1px;
+}
+/* Основен стил за линковите во менито */
+.navbar-nav .nav-link {
+  color: black; /* Основна боја на текстот */
+  padding: 0.5rem 1rem; /* Падови на линковите */
+  font-size: 0.875rem; /* Големина на текстот */
+  transition: background-color 0.3s, color 0.3s; /* Гладка транзиција на бојата */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Shadow effect for better text visibility */
+
+}
+
+/* Стил за линковите при hover (преместување на глувчето) */
+.navbar-nav .nav-link:hover {
+  background-color: lightgreen; /* Потемна боја на позадината */
+  color:darkgreen}
+
+/* Стил за линковите при активен клик */
+.navbar-nav .nav-link:active {
+  background-color: forestgreen; /* Потемна боја на позадината при клик */
+  color: black; /* Бел текст при активен клик */
+}
+
+
+
+
+/*!* Ensure image displays correctly *!*/
+/*img {*/
+/*  display: block; !* Ensure the image is a block element *!*/
+/*  width: 100px; !* Adjust width as needed *!*/
+/*}*/
+
+/*!* Navbar custom styling *!*/
+/*.navbar-custom {*/
+/*  background: linear-gradient(to right, #d0f0c0, #8cc2a7); !* Gradient background *!*/
+/*  padding: 0.5rem; !* Adjust padding for the navbar *!*/
+/*  padding-top: 2px;*/
+/*  padding-bottom: 1px;*/
+/*}*/
+
+/*!* Basic style for navbar links *!*/
+/*.navbar-nav .nav-link {*/
+/*  color: darkgreen; !* Base text color *!*/
+/*  padding: 0.5rem 1rem; !* Padding for links *!*/
+/*  font-size: 0.875rem; !* Font size *!*/
+/*  font-weight: bold; !* Make text bolder *!*/
+/*  text-transform: uppercase; !* Uppercase text for better visibility *!*/
+/*  position: relative; !* For pseudo-element positioning *!*/
+/*  overflow: hidden; !* Ensure the pseudo-element does not overflow *!*/
+/*  transition: color 0.3s ease; !* Smooth transition for text color *!*/
+/*  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); !* Shadow effect for better text visibility *!*/
+/*}*/
+
+/*!* Hover state for links *!*/
+/*.navbar-nav .nav-link:hover {*/
+/*  color: forestgreen; !* Text color on hover *!*/
+/*}*/
+
+/*!* Active state styling *!*/
+/*.navbar-nav .nav-link::after {*/
+/*  content: '';*/
+/*  position: absolute;*/
+/*  bottom: 0; !* Position at the bottom of the link *!*/
+/*  left: 0;*/
+/*  width: 100%; !* Full width of the link *!*/
+/*  height: 3px; !* Height of the underline *!*/
+/*  background-color: white; !* Color of the underline *!*/
+/*  transform: scaleX(0); !* Start with no underline *!*/
+/*  transform-origin: bottom left; !* Grow from the left *!*/
+/*  transition: transform 0.3s ease; !* Smooth transition for underline *!*/
+/*}*/
+
+/*!* Apply underline to active link *!*/
+/*.navbar-nav .nav-link.active::after {*/
+/*  transform: scaleX(1); !* Expand to full width *!*/
+/*}*/
+
